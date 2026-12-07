@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System | Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #081b45, #124da0, #477cf5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 600px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 25px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Left welcome section */
+        .welcome-panel {
+            background: linear-gradient(150deg, #103c82, #1766c5, #123b82);
+            color: white;
+            padding: 45px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 45px;
+        }
+
+        .brand-icon {
+            width: 62px;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.16);
+            font-size: 34px;
+        }
+
+        .brand h1 {
+            font-size: 22px;
+            line-height: 1.4;
+        }
+
+        .brand p {
+            color: #cce1ff;
+            font-size: 12px;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .eyebrow {
+            color: #a8d4ff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        .welcome-panel h2 {
+            font-size: 38px;
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        .welcome-panel h2 span {
+            color: #83c8ff;
+        }
+
+        .description {
+            color: #d7e7ff;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .book-art {
+            text-align: center;
+            font-size: 100px;
+            padding: 25px 0;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+        }
+
+        .benefits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .benefits span {
+            font-size: 12px;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+        }
+
+        /* Right login section */
+        .login-panel {
+            padding: 45px 42px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+        }
+
+        .top-label {
+            display: inline-block;
+            align-self: flex-start;
+            background: #edf4ff;
+            color: #1d5bc2;
+            border-radius: 20px;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .login-panel h2 {
+            font-size: 34px;
+            color: #122b58;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #8490a8;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        /* Login type buttons */
+        .login-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 23px;
+        }
+
+        .login-options button {
+            padding: 12px 8px;
+            border: 1px solid #cddbf2;
+            border-radius: 10px;
+            background: #f9fbff;
+            color: #2055a5;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .login-options button.active,
+        .login-options button:hover {
+            background: #174da8;
+            border-color: #174da8;
+            color: white;
+        }
+
+        .error {
+            color: #b42318;
+            background: #fff0ef;
+            border: 1px solid #ffd2ce;
+            padding: 12px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        label {
+            display: block;
+            color: #354564;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .field-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 17px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 1px solid #dce4f2;
+            border-radius: 11px;
+            background: #f9fbff;
+            color: #1b2c4a;
+            font-size: 14px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        input:focus {
+            border-color: #3478f6;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(52, 120, 246, 0.12);
+        }
+
+        .password-input {
+            padding-right: 48px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .login-button {
+            width: 100%;
+            border: none;
+            border-radius: 11px;
+            padding: 16px;
+            margin-top: 5px;
+            background: linear-gradient(100deg, #2878fa, #1754d5);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+            transition: 0.25s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(37, 99, 235, 0.32);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 24px 0;
+            color: #9aa4b8;
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e5eaf3;
+        }
+
+        .register-box {
+            border: 1px solid #dce6f8;
+            border-radius: 11px;
+            padding: 15px;
+            text-align: center;
+            background: #f9fbff;
+            transition: 0.25s;
+        }
+
+        .register-box:hover {
+            background: #edf4ff;
+            border-color: #9ebef7;
+        }
+
+        .register-box a {
+            color: #205cc6;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .register-box a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #a0a9bb;
+            font-size: 12px;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 15px;
+            }
+
+            .main-container {
+                max-width: 480px;
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                padding: 30px 25px;
+            }
+
+            .brand {
+                margin-bottom: 25px;
+            }
+
+            .welcome-panel h2 {
+                font-size: 29px;
+            }
+
+            .book-art {
+                font-size: 65px;
+                padding: 15px;
+            }
+
+            .login-panel {
+                padding: 35px 25px;
+            }
+
+            .login-panel h2 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- Left welcome section -->
+        <section class="welcome-panel">
+
+            <div class="brand">
+                <div class="brand-icon">🎓</div>
+                <div>
+                    <h1>Student Management</h1>
+                    <p>YOUR STUDENT PORTAL</p>
+                </div>
+            </div>
+
+            <p class="eyebrow">WELCOME TO YOUR FUTURE</p>
+
+            <h2>
+                Learn More.<br>
+                Achieve <span>More.</span>
+            </h2>
+
+            <p class="description">
+                Your academic journey, organized in one place.
+                Access your student profile and manage your
+                information through a simple, secure portal.
+            </p>
+
+            <div class="book-art">📚</div>
+
+            <div class="benefits">
+                <span>✓ Easy Management</span>
+                <span>✓ Secure Access</span>
+                <span>✓ Student Portal</span>
+            </div>
+
+        </section>
+
+        <!-- Right login section -->
+        <section class="login-panel">
+
+            <div class="top-label" id="topLabel">
+                ✦ STUDENT LOGIN
+            </div>
+
+            <h2 id="welcomeTitle">Welcome Back!</h2>
+
+            <p class="subtitle" id="subtitle">
+                Please enter your student account details to continue.
+            </p>
+
+            <!-- Student and Admin buttons -->
+            <div class="login-options" role="group" aria-label="Choose login type">
+
+                <button type="button" id="studentTab"
+                        class="active" aria-pressed="true">
+                    🎓 Student Login
+                </button>
+
+                <button type="button" id="adminTab" aria-pressed="false">
+                    🛡️ Admin Login
+                </button>
+
+            </div>
+
+            <!-- Error message -->
+            <p id="errorMessage" class="error" role="alert" hidden>
+                Invalid email or password. Please try again.
+            </p>
+
+            <!-- Login form -->
+            <form id="loginForm" action="LoginServlet" method="post">
+
+                <div class="field">
+                    <label for="email">Email Address</label>
+
+                    <div class="input-wrap">
+                        <span class="field-icon">✉️</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="username"
+                            required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+
+                    <div class="input-wrap">
+                        <span class="field-icon">🔒</span>
+
+                        <input
+                            class="password-input"
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            class="toggle-password"
+                            type="button"
+                            id="togglePassword"
+                            aria-label="Show password">
+                            👁
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-button" id="loginButton">
+                    Student Sign In &nbsp; →
+                </button>
+
+            </form>
+
+            <!-- Student registration link -->
+            <div id="registerArea">
+
+                <div class="divider">OR</div>
+
+                <div class="register-box">
+                    <a href="register.html">
+                        ＋ &nbsp; New Student? Register Here
+                    </a>
+                </div>
+
+            </div>
+
+            <p class="footer">
+                © 2026 Student Management System
+            </p>
+
+        </section>
+
+    </div>
+
+    <script>
+        // Display an error when the URL contains ?error=invalid
+        const params = new URLSearchParams(window.location.search);
+        const errorMessage = document.getElementById("errorMessage");
+
+        if (params.get("error") === "invalid") {
+            errorMessage.hidden = false;
+        }
+
+        // Get elements used to switch between login types
+        const loginForm = document.getElementById("loginForm");
+        const studentTab = document.getElementById("studentTab");
+        const adminTab = document.getElementById("adminTab");
+        const topLabel = document.getElementById("topLabel");
+        const welcomeTitle = document.getElementById("welcomeTitle");
+        const subtitle = document.getElementById("subtitle");
+        const loginButton = document.getElementById("loginButton");
+        const registerArea = document.getElementById("registerArea");
+
+        // Change the form according to the selected login type
+        function setLoginType(type) {
+            const isStudent = type === "student";
+
+            if (isStudent) {
+                loginForm.action = "LoginServlet";
+                topLabel.textContent = "✦ STUDENT LOGIN";
+                welcomeTitle.textContent = "Welcome Back!";
+                subtitle.textContent =
+                    "Please enter your student account details to continue.";
+                loginButton.innerHTML = "Student Sign In &nbsp; →";
+                registerArea.hidden = false;
+            } else {
+                loginForm.action = "AdminLoginServlet";
+                topLabel.textContent = "✦ ADMIN LOGIN";
+                welcomeTitle.textContent = "Welcome, Administrator!";
+                subtitle.textContent =
+                    "Please enter your administrator credentials to continue.";
+                loginButton.innerHTML = "Admin Sign In &nbsp; →";
+                registerArea.hidden = true;
+            }
+
+            studentTab.classList.toggle("active", isStudent);
+            adminTab.classList.toggle("active", !isStudent);
+
+            studentTab.setAttribute("aria-pressed", String(isStudent));
+            adminTab.setAttribute("aria-pressed", String(!isStudent));
+
+            errorMessage.hidden = true;
+        }
+
+        studentTab.addEventListener("click", function () {
+            setLoginType("student");
+        });
+
+        adminTab.addEventListener("click", function () {
+            setLoginType("admin");
+        });
+
+        // Show or hide the password
+        const password = document.getElementById("password");
+        const toggle = document.getElementById("togglePassword");
+
+        toggle.addEventListener("click", function () {
+            if (password.type === "password") {
+                password.type = "text";
+                toggle.textContent = "🙈";
+                toggle.setAttribute("aria-label", "Hide password");
+            } else {
+                password.type = "password";
+                toggle.textContent = "👁";
+                toggle.setAttribute("aria-label", "Show password");
+            }
+        });
+    </script>
+
+</body>
+</html>
